@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 | How Machines Learn</title>
+<meta name="description" content="An interactive AI course for ages 13-17: train a simple AI, see how bias creeps in, and build a neuron by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="1"><div class="wrap"><nav id="nav" aria-label="Course"></nav>
+<header><span class="tag">Lesson 1</span><h1>Learning from examples</h1></header>
+<section><p>To sort things into two groups, you do not write rules. You show the computer labelled examples and it learns the pattern. <strong>K-nearest neighbours</strong> classifies a new spot by letting its <em>k</em> closest examples vote.</p>
+<div class="card"><div class="tools" role="group" aria-label="Choose a group"><button class="sa" id="ba" aria-pressed="true">Add Group A</button><button class="sb" id="bb" aria-pressed="false">Add Group B</button><button id="clr">Clear</button><button id="ex1">Clean data</button><button id="ex2">Messy data</button></div>
+<canvas id="cv" aria-label="Click to add labelled points. Coloured regions show the AI prediction."></canvas><p class="status" id="st" aria-live="polite"></p>
+<label for="k">k (voters): <span id="kv">3</span></label><div class="row"><input type="range" id="k" min="1" max="9" step="2" value="3"></div></div>
+<div class="task"><strong>Task 1.</strong> Add 5 points to each group in two separate areas. Each coloured region is the AI&rsquo;s prediction for that spot.</div>
+<div class="task"><strong>Task 2.</strong> Load the messy data. Compare k = 1 with k = 7. Which boundary is smoother? Which is pulled around by wrong labels? This is <strong>overfitting</strong>: memorising noise instead of the real pattern.</div></section>
+<section><h2>The same idea in Python</h2><pre>from sklearn.neighbors import KNeighborsClassifier
+
+# [hours of sleep, hours of screen time] -> 0 tired, 1 rested
+X = [[5, 6], [6, 5], [5, 7], [8, 2], [7, 3], [9, 1]]
+y = [0, 0, 0, 1, 1, 1]
+model = KNeighborsClassifier(n_neighbors=3).fit(X, y)
+print(model.predict([[6, 4]]))</pre><a class="next" href="lesson2.html">Next: when data is unfair</a></section>
+<footer>Created by Aya Zayed. Free to use in the classroom.</footer></div><script src="app.js"></script></body></html>

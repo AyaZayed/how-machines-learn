@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework | How Machines Learn</title>
+<meta name="description" content="An interactive AI course for ages 13-17: train a simple AI, see how bias creeps in, and build a neuron by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="4"><div class="wrap"><nav id="nav" aria-label="Course"></nav>
+<header><span class="tag">Homework &middot; about 45 min</span><h1>Homework</h1></header>
+<section><h2>Part A: Quiz</h2><div id="quiz"></div><button id="chk">Check answers</button> <span class="res" id="res" aria-live="polite"></span></section>
+<section><h2>Part B: Python in Colab</h2><p>Open <a href="https://colab.research.google.com">Google Colab</a> and run this. <strong>Predict the output before you run it.</strong></p>
+<pre>from sklearn.neighbors import KNeighborsClassifier
+
+# [hours studied, hours slept] -> 0 failed, 1 passed
+X = [[1,5],[2,6],[3,4],[4,7],[6,6],[7,5],[8,7],[9,6]]
+y = [0,0,0,0,1,1,1,1]
+model = KNeighborsClassifier(n_neighbors=3).fit(X, y)
+print(model.predict([[5,6]]))</pre>
+<div class="task">1. Change <code>n_neighbors</code> to 1, 5 and 7. Write down the prediction for [[5,6]] and [[4,4]] each time.</div>
+<div class="task">2. Add four students of your own to the data. Did any prediction change?</div></section>
+<section><h2>Part C: Explain it</h2><div class="task">1. In three sentences, explain how k-nearest neighbours decides which group a new point belongs to.</div>
+<div class="task">2. Describe one situation where unbalanced training data could treat people unfairly, and one way to fix it.</div>
+<div class="task">3. In your own words, what do the weights of a neuron do?</div></section>
+<section><h2>Challenge (optional)</h2><p>Find a news story about an AI system that made a mistake or showed bias. Summarise what happened and say which idea from this course explains it.</p>
+<p><strong>Hand in:</strong> your quiz score, the Colab link, and your written answers in one document.</p></section>
+<footer>Created by Aya Zayed. Free to use in the classroom.</footer></div><script src="app.js"></script></body></html>

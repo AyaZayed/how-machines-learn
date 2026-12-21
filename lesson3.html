@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 | How Machines Learn</title>
+<meta name="description" content="An interactive AI course for ages 13-17: train a simple AI, see how bias creeps in, and build a neuron by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-p="3"><div class="wrap"><nav id="nav" aria-label="Course"></nav>
+<header><span class="tag">Lesson 3</span><h1>Build a neuron</h1></header>
+<section><p>A neuron multiplies each input by a <strong>weight</strong>, adds a <strong>bias</strong>, and decides which side of a line the answer falls on. Training a neural network means finding good weights and biases automatically. Here, you do it by hand.</p>
+<div class="card"><canvas id="nc" aria-label="Points and the neuron decision regions"></canvas><p class="status" id="ns" aria-live="polite"></p><p class="status" id="wv"></p>
+<label for="w1">Weight 1 (horizontal input)</label><div class="row"><input type="range" id="w1" min="-5" max="5" step="0.1" value="0"></div>
+<label for="w2">Weight 2 (vertical input)</label><div class="row"><input type="range" id="w2" min="-5" max="5" step="0.1" value="0"></div>
+<label for="bb">Bias</label><div class="row"><input type="range" id="bb" min="-3" max="3" step="0.1" value="0"></div></div>
+<div class="task"><strong>Task 1.</strong> Get all 14 points on the correct side. Which slider moves the boundary&rsquo;s tilt, and which shifts it without tilting?</div>
+<div class="task"><strong>Task 2.</strong> Set both weights to 0. What does the neuron do now, and why?</div></section>
+<section><p>A real network has thousands or millions of these, and it adjusts them itself by checking its mistakes and nudging the weights. That is what &ldquo;training&rdquo; means.</p><a class="next" href="homework.html">Next: homework</a></section>
+<footer>Created by Aya Zayed. Free to use in the classroom.</footer></div><script src="app.js"></script></body></html>
